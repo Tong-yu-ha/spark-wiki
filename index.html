@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 首页</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="index.html">
+      <div class="logo">机</div>
+      <div><b>机电知识库</b><span>机械电子工程 · 系统自学</span></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="cat.html?cat=basic">基础</a>
+      <a href="cat.html?cat=mech">机械</a>
+      <a href="cat.html?cat=elec">电子</a>
+      <a href="cat.html?cat=ctrl">控制</a>
+      <a href="cat.html?cat=proj">综合</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>机电知识库 <em>· 19 门课教科书级完整解析</em></h1>
+    <p>面向机械电子工程专业的系统化自学知识库。每门课均按主教材（哈工大理论力学、刘鸿文材料力学等）完整精简解析，含教材依据、知识体系、理论推导、典型例题、课后作业、视频资源、易错警示、考点面试、项目结合九大模块。点击分类进入对应界面，点击篇目查看完整解析。</p>
+  </div>
+
+  <h2 style="font-size:20px;margin:10px 0 16px;color:var(--text)">📂 分类导航</h2>
+  <div class="cats" id="cats"></div>
+
+  <h2 style="font-size:20px;margin:30px 0 16px;color:var(--text)">📑 全部篇目</h2>
+  <div class="doc-list" id="docs"></div>
+</div>
+
+<footer>机电知识库 · 19 门课教科书级完整解析 · 基础 / 机械 / 驱动检测 / 控制 / 综合 五大体系</footer>
+
+<script src="data.js"></script>
+<script>
+// 生成分类卡片
+const catsBox = document.getElementById('cats');
+CATEGORIES.forEach(c => {
+  const docsOfCat = Object.values(DOCS).filter(d => d.cat === c.id);
+  const done = docsOfCat.filter(d => d.tag !== '规划中').length;
+  const items = docsOfCat.map(d => {
+    const cls = d.tag === '规划中' ? 'plan' : 'done';
+    return `<li class="${cls}">${d.title}</li>`;
+  }).join('');
+  catsBox.insertAdjacentHTML('beforeend', `
+    <a class="cat" href="cat.html?cat=${c.id}">
+      <div class="cat-top"><div class="ic" style="background:${c.color}1a;color:${c.color}">${c.icon}</div><b>${c.name}</b></div>
+      <p class="desc">${c.desc}</p>
+      <ul class="items">${items}</ul>
+      <div class="count">已生成 ${done} 篇 · 共 ${docsOfCat.length} 篇</div>
+    </a>
+  `);
+});
+
+// 生成篇目列表
+const docsBox = document.getElementById('docs');
+Object.entries(DOCS).forEach(([id, d]) => {
+  const cat = CATEGORIES.find(c => c.id === d.cat);
+  docsBox.insertAdjacentHTML('beforeend', `
+    <a class="doc-card" href="detail.html?id=${id}">
+      <span class="tag ${d.tag==='规划中'?'plan':(d.tag==='进阶'?'adv':'basic')}">${d.tag}</span>
+      <div class="t">${d.title}</div>
+      <div class="s">${cat ? cat.name : ''} · ${d.sub}</div>
+    </a>
+  `);
+});
+</script>
+</body>
+</html>
