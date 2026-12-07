@@ -1,115 +1,178 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="机械电子工程 19 门课教科书级完整解析：教材依据、理论推导、典型例题、课后作业、视频资源、易错警示、考点面试、项目结合。">
-<title>机电知识库 · 机械电子工程 19 门课教科书级解析</title>
+<title>机电知识库 · 机械电子工程 19 门课解析</title>
 <link rel="stylesheet" href="style.css">
+<script>
+  // 主题尽早应用，避免闪烁
+  (function(){
+    try {
+      var p = new URLSearchParams(location.search).get('theme');
+      if (p === 'light' || p === 'dark') {
+        document.documentElement.setAttribute('data-theme', p);
+        localStorage.setItem('atlas-theme', p);
+        return;
+      }
+      var t = localStorage.getItem('atlas-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
-<header>
-  <div class="topbar">
-    <a class="brand" href="index.html">
-      <div class="logo">机</div>
-      <div class="brand-text">
-        <b>机电知识库</b>
-        <span>Mechatronics Atlas</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="cat.html?cat=basic">基础</a>
-      <a href="cat.html?cat=mech">机械</a>
-      <a href="cat.html?cat=elec">驱动检测</a>
-      <a href="cat.html?cat=ctrl">控制</a>
-      <a href="cat.html?cat=proj">综合</a>
-    </nav>
-  </div>
-</header>
-
-<div class="container">
-
-  <section class="hero">
-    <div class="eyebrow"><i></i>19 门课 · 全量解析 · 持续维护</div>
-    <h1>把机械电子工程的<br><em>整个课程体系</em>讲透</h1>
-    <p class="lede">
-      每门课按主教材逐章拆解：教材依据、知识体系、公式推导、典型例题、课后作业、视频路径、易错警示、考点面试、项目落点。
-      不是摘要，是可以直接拿来学、拿来用、拿来讲的完整解析。
-    </p>
-    <div class="stats">
-      <div class="stat"><b>19</b><span>门核心课程</span></div>
-      <div class="stat"><b>70<small style="font-size:16px;font-weight:600">万+</small></b><span>字符解析</span></div>
-      <div class="stat"><b>10</b><span>模块 / 每课</span></div>
-      <div class="stat"><b>5</b><span>知识分层</span></div>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <h2><span class="dot"></span>知识分层</h2>
-    <span class="note">从底层原理到系统集成，按能力递进组织</span>
-  </div>
-  <div class="cats" id="cats"></div>
-
-  <div class="section-head">
-    <h2><span class="dot"></span>全部课程</h2>
-    <span class="note" id="docCount"></span>
-  </div>
-  <div class="doc-list" id="docs"></div>
-
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  <a class="sb-brand" href="index.html" style="flex:1">
+    <span class="sb-mark">机</span>
+    <span class="sb-name"><b>机电知识库</b><span>Mechatronics Atlas</span></span>
+  </a>
+  <button class="menu-btn" id="themeBtnM" aria-label="主题">◐</button>
 </div>
 
-<footer>
-  <div class="fmark"><i></i>机电知识库 · Mechatronics Atlas</div>
-  <div>19 门课 · 教科书级解析 · GitHub Pages 托管</div>
-</footer>
+<div class="shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <a class="sb-brand" href="index.html">
+        <span class="sb-mark">机</span>
+        <span class="sb-name">
+          <b>机电知识库</b>
+          <span>Mechatronics Atlas</span>
+        </span>
+      </a>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-foot">
+      <button class="theme-btn" id="themeBtn">◐ 主题</button>
+      <span class="sb-meta">v2.0</span>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="progress-line" id="progressLine" style="display:none"></div>
+
+    <div class="content">
+
+      <header class="masthead">
+        <div class="mast-kicker">19 Courses · Full Syllabus</div>
+        <h1>机械电子工程<br><span class="dim">全课程解析库</span></h1>
+        <p class="lede">
+          按主教材逐章拆解十九门核心课程。教材依据、知识体系、公式推导、典型例题、课后作业、视频路径、易错警示、考点面试、项目落点——完整、可查、可直接使用。
+        </p>
+        <div class="mast-metrics">
+          <div class="metric"><b>19</b><span>Courses</span></div>
+          <div class="metric"><b>700K</b><span>Characters</span></div>
+          <div class="metric"><b>10</b><span>Modules</span></div>
+          <div class="metric"><b>5</b><span>Tracks</span></div>
+        </div>
+      </header>
+
+      <div class="sec-head">
+        <h2>知识分层 / Tracks</h2>
+        <span class="count" id="trackCount"></span>
+      </div>
+      <div class="cat-rows" id="catRows"></div>
+
+      <div class="sec-head">
+        <h2>全部课程 / Courses</h2>
+        <span class="count" id="courseCount"></span>
+      </div>
+      <div class="rows" id="rows"></div>
+
+      <footer class="foot">
+        <span>机电知识库 · MECHATRONICS ATLAS</span>
+        <span>19 COURSES · GITHUB PAGES</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
 
 <script src="data.js"></script>
 <script>
-// ---------- 分类卡片 ----------
-const catsBox = document.getElementById('cats');
+/* ---------------- 侧栏导航 ---------------- */
+function buildSidebar(activeId) {
+  const nav = document.getElementById('sbNav');
+  let html = '<div class="sb-group">总览</div>';
+  html += '<a class="sb-link" href="index.html"><span class="sb-dot"></span>全部课程</a>';
 
-CATEGORIES.forEach(c => {
-  const docsOfCat = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
-  const items = docsOfCat.map(([, d]) => `<li>${d.num}　${d.title}</li>`).join('');
+  CATEGORIES.forEach(c => {
+    const docs = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
+    html += `<div class="sb-group">${c.name}</div>`;
+    docs.forEach(([id, d]) => {
+      const cls = id === activeId ? ' active' : '';
+      html += `<a class="sb-link${cls}" href="detail.html?id=${id}">
+        <span class="sb-num">${d.num}</span>${d.title}
+      </a>`;
+    });
+  });
+  nav.innerHTML = html;
+}
 
-  const el = document.createElement('a');
-  el.className = 'cat';
-  el.href = `cat.html?cat=${c.id}`;
-  el.style.setProperty('--cat-color', c.color);
-  el.innerHTML = `
-    <div class="cat-top">
-      <div class="ic" style="background:${c.color}14;color:${c.color};border-color:${c.color}30">${c.icon}</div>
-      <b>${c.name}</b>
-      <span class="cnt">${docsOfCat.length}</span>
-    </div>
-    <p class="desc">${c.desc}</p>
-    <ul class="items">${items}</ul>
+/* ---------------- 分类行 ---------------- */
+const catRows = document.getElementById('catRows');
+CATEGORIES.forEach((c, i) => {
+  const docs = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
+  const a = document.createElement('a');
+  a.className = 'cat-row';
+  a.href = `cat.html?cat=${c.id}`;
+  a.style.setProperty('--cat-color', c.color);
+  a.innerHTML = `
+    <span class="rw-idx">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rw-name"><span class="bar" style="background:${c.color}"></span>${c.name}</span>
+    <span class="rw-desc">${c.desc}</span>
+    <span class="rw-count">${docs.length} 门</span>
   `;
-  catsBox.appendChild(el);
+  catRows.appendChild(a);
 });
+document.getElementById('trackCount').textContent = CATEGORIES.length + ' TRACKS';
 
-// ---------- 全部课程 ----------
-const docsBox = document.getElementById('docs');
+/* ---------------- 课程行 ---------------- */
+const rows = document.getElementById('rows');
 const entries = Object.entries(DOCS);
-
-document.getElementById('docCount').textContent = `${entries.length} 门 · 按编号排列`;
-
 entries.forEach(([id, d]) => {
   const a = document.createElement('a');
-  a.className = 'doc-card';
+  a.className = 'row';
   a.href = `detail.html?id=${id}`;
   a.innerHTML = `
-    <div class="top">
-      <span class="num">${d.num}</span>
-      <span class="tag cat-${d.cat}">${d.tag}</span>
-    </div>
-    <div class="t">${d.title}</div>
-    <div class="s">${d.sub}</div>
-    <span class="arrow">→</span>
+    <span class="row-num">${d.num}</span>
+    <span class="row-title">${d.title}<span class="chip cat-${d.cat}">${d.tag}</span></span>
+    <span class="row-sub">${d.sub}</span>
+    <span class="row-go">→</span>
   `;
-  docsBox.appendChild(a);
+  rows.appendChild(a);
+});
+document.getElementById('courseCount').textContent = entries.length + ' COURSES';
+
+/* ---------------- 初始化 ---------------- */
+buildSidebar(null);
+
+/* ---------------- 主题切换 ---------------- */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('atlas-theme', next); } catch (e) {}
+}
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('themeBtnM').addEventListener('click', toggleTheme);
+
+/* ---------------- 移动端菜单 ---------------- */
+const sidebar = document.getElementById('sidebar');
+const scrim = document.getElementById('scrim');
+document.getElementById('menuBtn').addEventListener('click', () => {
+  sidebar.classList.add('open');
+  scrim.classList.add('show');
+});
+scrim.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  scrim.classList.remove('show');
 });
 </script>
 </body>
