@@ -13,7 +13,10 @@
   <div class="topbar">
     <a class="brand" href="index.html">
       <div class="logo">机</div>
-      <div><b>机电知识库</b><span>机械电子工程 · 系统自学</span></div>
+      <div class="brand-text">
+        <b>机电知识库</b>
+        <span>Mechatronics Atlas</span>
+      </div>
     </a>
     <nav class="nav">
       <a href="index.html">首页</a>
@@ -28,20 +31,25 @@
 
 <div class="progress-bar" id="progressBar"></div>
 
-<div class="container detail-layout">
-  <aside class="toc" id="toc">
-    <div class="toc-title">本课目录</div>
-    <nav id="tocNav"></nav>
-  </aside>
-  <div class="detail-main">
-    <div class="crumb" id="crumb"></div>
-    <div class="detail" id="detail"></div>
+<div class="container">
+  <div class="detail-layout">
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <nav id="tocNav"></nav>
+    </aside>
+    <div class="detail-main">
+      <div class="crumb" id="crumb"></div>
+      <div class="detail" id="detail"></div>
+    </div>
   </div>
 </div>
 
 <button class="back-top" id="backTop" title="返回顶部">↑</button>
 
-<footer>机电知识库 · 19 门课教科书级完整解析 · 持续完善</footer>
+<footer>
+  <div class="fmark"><i></i>机电知识库 · Mechatronics Atlas</div>
+  <div>19 门课 · 教科书级解析 · GitHub Pages 托管</div>
+</footer>
 
 <script src="data.js"></script>
 <script>
@@ -53,56 +61,55 @@ if (!doc) {
   document.getElementById('detail').innerHTML = '<p>篇目不存在。</p>';
 } else {
   const cat = CATEGORIES.find(c => c.id === doc.cat);
-  document.title = `机电知识库 · ${doc.num} ${doc.title}`;
+  document.title = `${doc.num} ${doc.title} · 机电知识库`;
+
   document.getElementById('crumb').innerHTML =
-    `<a href="index.html">首页</a> / <a href="cat.html?cat=${doc.cat}">${cat ? cat.name : ''}</a> / <span>${doc.num} ${doc.title}</span>`;
+    `<a href="index.html">首页</a> ／ <a href="cat.html?cat=${doc.cat}">${cat ? cat.name : ''}</a> ／ <span>${doc.num} ${doc.title}</span>`;
 
   const detailEl = document.getElementById('detail');
-  detailEl.innerHTML = `<a class="back" href="cat.html?cat=${doc.cat}">← 返回${cat ? cat.name : ''}分类</a>` + doc.html;
+  detailEl.innerHTML = doc.html;
 
-  // 提取 h2 生成侧边目录
-  const h2s = detailEl.querySelectorAll('h2');
+  // ---------- 侧边目录 ----------
+  const h2s = [...detailEl.querySelectorAll('h2')];
   const tocNav = document.getElementById('tocNav');
   h2s.forEach((h, i) => {
     const secId = 'sec-' + (i + 1);
     h.id = secId;
     const a = document.createElement('a');
     a.href = '#' + secId;
-    a.textContent = h.textContent.trim();
+    a.textContent = h.textContent.trim().replace(/^[一二三四五六七八九十]+、/, m => m);
     a.dataset.target = secId;
     tocNav.appendChild(a);
   });
 
-  // 阅读进度 + 目录高亮 + 返回顶部
+  // ---------- 进度条 / 高亮 / 返回顶部 ----------
   const progressBar = document.getElementById('progressBar');
   const backTop = document.getElementById('backTop');
-  const tocLinks = tocNav.querySelectorAll('a');
+  const tocLinks = [...tocNav.querySelectorAll('a')];
 
   function onScroll() {
     const st = window.scrollY || document.documentElement.scrollTop;
     const sh = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = sh > 0 ? (st / sh) * 100 : 0;
-    progressBar.style.width = pct + '%';
-    backTop.style.display = st > 400 ? 'block' : 'none';
+    progressBar.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+    backTop.style.display = st > 480 ? 'block' : 'none';
 
     let activeId = null;
     for (const h of h2s) {
-      if (h.getBoundingClientRect().top < 120) activeId = h.id;
+      if (h.getBoundingClientRect().top < 130) activeId = h.id;
     }
-    if (activeId) {
-      tocLinks.forEach(a => a.classList.toggle('active', a.dataset.target === activeId));
-    }
+    tocLinks.forEach(a => a.classList.toggle('active', a.dataset.target === activeId));
   }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  tocLinks.forEach(a => a.addEventListener('click', (e) => {
+  tocLinks.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const target = document.getElementById(a.dataset.target);
     if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - 96;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }));
