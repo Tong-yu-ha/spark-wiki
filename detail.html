@@ -1,55 +1,82 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>机电知识库 · 详情</title>
+<title>机电知识库 · 课程详情</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="content.css">
+<script>
+  (function(){
+    try {
+      var p = new URLSearchParams(location.search).get('theme');
+      if (p === 'light' || p === 'dark') {
+        document.documentElement.setAttribute('data-theme', p);
+        localStorage.setItem('atlas-theme', p);
+        return;
+      }
+      var t = localStorage.getItem('atlas-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 </head>
-<body>
+<body class="app-doc">
 
-<header>
-  <div class="topbar">
-    <a class="brand" href="index.html">
-      <div class="logo">机</div>
-      <div class="brand-text">
-        <b>机电知识库</b>
-        <span>Mechatronics Atlas</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="cat.html?cat=basic">基础</a>
-      <a href="cat.html?cat=mech">机械</a>
-      <a href="cat.html?cat=elec">驱动检测</a>
-      <a href="cat.html?cat=ctrl">控制</a>
-      <a href="cat.html?cat=proj">综合</a>
-    </nav>
-  </div>
-</header>
-
-<div class="progress-bar" id="progressBar"></div>
-
-<div class="container">
-  <div class="detail-layout">
-    <aside class="toc">
-      <div class="toc-title">On this page</div>
-      <nav id="tocNav"></nav>
-    </aside>
-    <div class="detail-main">
-      <div class="crumb" id="crumb"></div>
-      <div class="detail" id="detail"></div>
-    </div>
-  </div>
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  <a class="sb-brand" href="index.html" style="flex:1">
+    <span class="sb-mark">机</span>
+    <span class="sb-name"><b>机电知识库</b><span>Mechatronics Atlas</span></span>
+  </a>
+  <button class="menu-btn" id="themeBtnM" aria-label="主题">◐</button>
 </div>
 
-<button class="back-top" id="backTop" title="返回顶部">↑</button>
+<div class="shell">
 
-<footer>
-  <div class="fmark"><i></i>机电知识库 · Mechatronics Atlas</div>
-  <div>19 门课 · 教科书级解析 · GitHub Pages 托管</div>
-</footer>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <a class="sb-brand" href="index.html">
+        <span class="sb-mark">机</span>
+        <span class="sb-name"><b>机电知识库</b><span>Mechatronics Atlas</span></span>
+      </a>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-foot">
+      <button class="theme-btn" id="themeBtn">◐ 主题</button>
+      <span class="sb-meta">v2.0</span>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="progress-line" id="progressLine"></div>
+
+    <div class="content">
+
+      <div class="doc-wrap">
+        <header class="doc-head">
+          <div class="doc-crumb" id="crumb"></div>
+          <h1 class="doc-title" id="docTitle"></h1>
+          <div class="doc-meta" id="docMeta"></div>
+        </header>
+
+        <div class="doc-body" id="docBody"></div>
+      </div>
+
+      <footer class="foot">
+        <span>机电知识库 · MECHATRONICS ATLAS</span>
+        <span>19 COURSES · GITHUB PAGES</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<button class="toc-fab" id="tocFab">目录 ☰</button>
+<nav class="toc-panel" id="tocPanel"></nav>
+<button class="top-btn" id="topBtn" title="返回顶部">↑</button>
 
 <script src="data.js"></script>
 <script>
@@ -57,63 +84,136 @@ const params = new URLSearchParams(location.search);
 const id = params.get('id') || 'd1';
 const doc = DOCS[id];
 
+/* ---------------- 侧栏 ---------------- */
+function buildSidebar(activeId) {
+  const nav = document.getElementById('sbNav');
+  let html = '<div class="sb-group">总览</div>';
+  html += '<a class="sb-link" href="index.html"><span class="sb-dot"></span>全部课程</a>';
+
+  CATEGORIES.forEach(c => {
+    const docs = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
+    html += `<div class="sb-group">${c.name}</div>`;
+    docs.forEach(([did, d]) => {
+      const cls = did === activeId ? ' active' : '';
+      html += `<a class="sb-link${cls}" href="detail.html?id=${did}">
+        <span class="sb-num">${d.num}</span>${d.title}
+      </a>`;
+    });
+  });
+  nav.innerHTML = html;
+
+  // 当前项滚动到可视区
+  const active = nav.querySelector('.sb-link.active');
+  if (active) {
+    const navEl = nav;
+    const top = active.offsetTop - navEl.offsetTop - 120;
+    if (top > 0) navEl.scrollTop = top;
+  }
+}
+buildSidebar(id);
+
+/* ---------------- 渲染正文 ---------------- */
 if (!doc) {
-  document.getElementById('detail').innerHTML = '<p>篇目不存在。</p>';
+  document.getElementById('docBody').innerHTML = '<p>篇目不存在。</p>';
 } else {
   const cat = CATEGORIES.find(c => c.id === doc.cat);
   document.title = `${doc.num} ${doc.title} · 机电知识库`;
 
-  document.getElementById('crumb').innerHTML =
-    `<a href="index.html">首页</a> ／ <a href="cat.html?cat=${doc.cat}">${cat ? cat.name : ''}</a> ／ <span>${doc.num} ${doc.title}</span>`;
+  /* 面包屑 */
+  document.getElementById('crumb').innerHTML = `
+    <a href="index.html">Index</a><span class="sep">/</span>
+    <a href="cat.html?cat=${doc.cat}">${cat ? cat.name : ''}</a><span class="sep">/</span>
+    <span>${doc.num}</span>
+  `;
 
-  const detailEl = document.getElementById('detail');
-  detailEl.innerHTML = doc.html;
+  /* 标题 */
+  document.getElementById('docTitle').textContent = doc.title;
 
-  // ---------- 侧边目录 ----------
-  const h2s = [...detailEl.querySelectorAll('h2')];
-  const tocNav = document.getElementById('tocNav');
+  /* 元信息 */
+  document.getElementById('docMeta').innerHTML = `
+    <span class="chip cat-${doc.cat}">${doc.tag}</span>
+    <span class="divider">·</span>
+    <span>${doc.num}</span>
+    <span class="divider">·</span>
+    <span>${doc.sub}</span>
+  `;
+
+  /* 正文 */
+  const bodyEl = document.getElementById('docBody');
+  bodyEl.innerHTML = doc.html;
+
+  /* ---------------- 目录 ---------------- */
+  const h2s = [...bodyEl.querySelectorAll('h2')];
+  const panel = document.getElementById('tocPanel');
   h2s.forEach((h, i) => {
     const secId = 'sec-' + (i + 1);
     h.id = secId;
     const a = document.createElement('a');
     a.href = '#' + secId;
-    a.textContent = h.textContent.trim().replace(/^[一二三四五六七八九十]+、/, m => m);
+    a.textContent = h.textContent.trim();
     a.dataset.target = secId;
-    tocNav.appendChild(a);
+    panel.appendChild(a);
   });
 
-  // ---------- 进度条 / 高亮 / 返回顶部 ----------
-  const progressBar = document.getElementById('progressBar');
-  const backTop = document.getElementById('backTop');
-  const tocLinks = [...tocNav.querySelectorAll('a')];
+  const tocLinks = [...panel.querySelectorAll('a')];
+  const tocFab = document.getElementById('tocFab');
+  tocFab.addEventListener('click', () => panel.classList.toggle('open'));
+
+  document.addEventListener('click', e => {
+    if (!panel.contains(e.target) && e.target !== tocFab) panel.classList.remove('open');
+  });
+
+  tocLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.getElementById(a.dataset.target);
+    if (t) {
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+      panel.classList.remove('open');
+    }
+  }));
+
+  /* ---------------- 进度 / 高亮 / 顶部 ---------------- */
+  const line = document.getElementById('progressLine');
+  const topBtn = document.getElementById('topBtn');
 
   function onScroll() {
-    const st = window.scrollY || document.documentElement.scrollTop;
+    const st = window.scrollY;
     const sh = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
-    backTop.style.display = st > 480 ? 'block' : 'none';
+    line.style.transform = `scaleX(${sh > 0 ? Math.min(st / sh, 1) : 0})`;
+    topBtn.style.display = st > 480 ? 'block' : 'none';
 
-    let activeId = null;
+    let active = null;
     for (const h of h2s) {
-      if (h.getBoundingClientRect().top < 130) activeId = h.id;
+      if (h.getBoundingClientRect().top < 140) active = h.id;
     }
-    tocLinks.forEach(a => a.classList.toggle('active', a.dataset.target === activeId));
+    tocLinks.forEach(a => a.classList.toggle('active', a.dataset.target === active));
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  tocLinks.forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const target = document.getElementById(a.dataset.target);
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  }));
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
+
+/* ---------------- 主题 ---------------- */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('atlas-theme', next); } catch (e) {}
+}
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('themeBtnM').addEventListener('click', toggleTheme);
+
+/* ---------------- 移动端菜单 ---------------- */
+const sidebar = document.getElementById('sidebar');
+const scrim = document.getElementById('scrim');
+document.getElementById('menuBtn').addEventListener('click', () => {
+  sidebar.classList.add('open'); scrim.classList.add('show');
+});
+scrim.addEventListener('click', () => {
+  sidebar.classList.remove('open'); scrim.classList.remove('show');
+});
 </script>
 </body>
 </html>
