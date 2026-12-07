@@ -59,8 +59,8 @@ node -e "const http=require('http'),fs=require('fs'),path=require('path');const 
 
 ## 下一步
 
-1. **GitHub 推送**（用户说先不急）：仓库名"讯飞知识库"在 GitHub 上创建报 "name already exists"，需在 GitHub 网页手动处理或换名
-2. 如需继续扩深，可对字符数偏少的课程（04 数字电子、18 机器视觉、19 组态与HMI）二次加厚
+1. **已发布**：GitHub Pages 线上地址 https://tong-yu-ha.github.io/spark-wiki/ （仓库 Tong-yu-ha/spark-wiki，public，main 分支）
+2. 如需继续扩深，可对字符数偏少的课程（18 机器视觉、19 组态与HMI、14 机电一体化系统）二次加厚
 3. 可补充代码示例模块（STM32/PLC 可运行代码），目前以理论解析为主
 
 ## 已否决方案
