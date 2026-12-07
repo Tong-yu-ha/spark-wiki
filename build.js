@@ -60,11 +60,12 @@ for (const [file, num, title, cat] of COURSES) {
   if (!main) main = raw;
   main = clean(main);
 
-  const tb = main.match(/<div class="textbook">([\s\S]*?)<\/div>/i);
-  const textbook = tb ? ((tb[1].match(/<b>([^<]+)<\/b>/) || [, "完整教科书级解析"])[1]) : "完整教科书级解析";
-  const dp = main.match(/<span class="depth">([^<]*)<\/span>/i);
-  const depth = dp ? dp[1].trim() : "";
-  const sub = `${textbook} · ${depth || "完整解析"}`;
+  // 提取主教材书名（第一个《…》），作为卡片副标题
+  const bookMatch = main.match(/《([^》]{2,40})》/);
+  const textbook = bookMatch ? bookMatch[1] : "";
+  const sub = textbook
+    ? `主教材《${textbook}》· 十大模块完整解析`
+    : "十大模块完整解析 · 教材依据到项目落点";
 
   docs[id] = { cat, num, title, tag: TAG_MAP[cat], sub, html: main };
   console.log(`[${idx}/19] ${id} ${num} ${title} -> ${main.length} 字符`);
