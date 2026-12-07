@@ -12,13 +12,16 @@
   <div class="topbar">
     <a class="brand" href="index.html">
       <div class="logo">机</div>
-      <div><b>机电知识库</b><span>机械电子工程 · 系统自学</span></div>
+      <div class="brand-text">
+        <b>机电知识库</b>
+        <span>Mechatronics Atlas</span>
+      </div>
     </a>
     <nav class="nav">
       <a href="index.html">首页</a>
       <a href="cat.html?cat=basic">基础</a>
       <a href="cat.html?cat=mech">机械</a>
-      <a href="cat.html?cat=elec">电子</a>
+      <a href="cat.html?cat=elec">驱动检测</a>
       <a href="cat.html?cat=ctrl">控制</a>
       <a href="cat.html?cat=proj">综合</a>
     </nav>
@@ -26,42 +29,67 @@
 </header>
 
 <div class="container">
-  <div class="crumb"><a href="index.html">首页</a> / <span id="crumb">分类</span></div>
-  <div class="hero">
-    <h1 id="catName">分类</h1>
-    <p id="catDesc"></p>
-  </div>
 
-  <h2 style="font-size:18px;margin:20px 0 16px;color:var(--text)">该分类下的篇目</h2>
+  <div class="crumb"><a href="index.html">首页</a> ／ <span id="crumb"></span></div>
+
+  <section class="hero" style="padding:20px 0 44px">
+    <div class="eyebrow" id="eyebrow"><i></i>分类</div>
+    <h1 id="catName"></h1>
+    <p class="lede" id="catDesc"></p>
+  </section>
+
+  <div class="section-head">
+    <h2><span class="dot"></span>本层课程</h2>
+    <span class="note" id="catCount"></span>
+  </div>
   <div class="doc-list" id="docs"></div>
+
 </div>
 
-<footer>机电知识库 · 持续构建中</footer>
+<footer>
+  <div class="fmark"><i></i>机电知识库 · Mechatronics Atlas</div>
+  <div>19 门课 · 教科书级解析 · GitHub Pages 托管</div>
+</footer>
 
 <script src="data.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const catId = params.get('cat') || 'basic';
 const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
-const docsOfCat = Object.values(DOCS).filter(d => d.cat === cat.id);
+const entries = Object.entries(DOCS).filter(([, d]) => d.cat === cat.id);
 
 document.title = `机电知识库 · ${cat.name}`;
 document.getElementById('crumb').textContent = cat.name;
-document.getElementById('catName').innerHTML = `${cat.icon} ${cat.name}`;
-document.getElementById('catDesc').textContent = cat.desc;
+
+const eyebrow = document.getElementById('eyebrow');
+eyebrow.innerHTML = `<i style="background:${cat.color};box-shadow:0 0 0 3px ${cat.color}22"></i>${cat.name} ／ ${entries.length} 门课程`;
+
+const nameEl = document.getElementById('catName');
+nameEl.innerHTML = cat.name;
+
+const descEl = document.getElementById('catDesc');
+descEl.textContent = cat.desc;
+
+document.getElementById('catCount').textContent = `${entries.length} 门 · 按编号排列`;
 
 const box = document.getElementById('docs');
-if (docsOfCat.length === 0) {
-  box.innerHTML = '<p style="color:var(--muted)">该分类暂无篇目，后续将补充。</p>';
+if (entries.length === 0) {
+  box.innerHTML = '<p style="color:var(--ink-5)">该分类暂无课程。</p>';
 } else {
-  docsOfCat.forEach(d => {
-    box.insertAdjacentHTML('beforeend', `
-      <a class="doc-card" href="detail.html?id=${Object.keys(DOCS).find(k=>DOCS[k]===d)}">
-        <span class="tag ${d.tag==='规划中'?'plan':(d.tag==='进阶'?'adv':'basic')}">${d.tag}</span>
-        <div class="t">${d.title}</div>
-        <div class="s">${d.sub}</div>
-      </a>
-    `);
+  entries.forEach(([id, d]) => {
+    const a = document.createElement('a');
+    a.className = 'doc-card';
+    a.href = `detail.html?id=${id}`;
+    a.innerHTML = `
+      <div class="top">
+        <span class="num">${d.num}</span>
+        <span class="tag cat-${d.cat}">${d.tag}</span>
+      </div>
+      <div class="t">${d.title}</div>
+      <div class="s">${d.sub}</div>
+      <span class="arrow">→</span>
+    `;
+    box.appendChild(a);
   });
 }
 </script>
