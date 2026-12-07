@@ -1,220 +1,210 @@
 /* ==========================================================================
-   机电知识库 · 正文排版（19 门课课页正文）
-   与 style.css 共用变量，统一视觉语言
+   机电知识库 · 正文排版（Dark Precision）
+   深色精密：细线分割、等宽编号、克制色块
    ========================================================================== */
 
-/* ---------------------------- 章节标题 ---------------------------- */
-.detail h2 {
-  font-size: 21px;
-  font-weight: 650;
+/* ---------------------------- 标题 ---------------------------- */
+.doc-body h2 {
+  font-size: 19px;
+  font-weight: 680;
   color: var(--ink);
-  letter-spacing: -.02em;
-  margin: 52px 0 20px;
-  padding-bottom: 13px;
+  letter-spacing: -.022em;
+  margin: 56px 0 20px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 92px;
+  scroll-margin-top: 30px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 11px;
   line-height: 1.4;
 }
 
-/* 章号前的强调竖条 */
-.detail h2::before {
+.doc-body h2::before {
   content: "";
-  width: 3px;
-  height: 19px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  transform: translateY(-4px);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.doc-body h2:first-child { margin-top: 0; }
+
+.doc-body h3 {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -.008em;
+  margin: 34px 0 12px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.doc-body h3::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+  opacity: .7;
   flex: none;
 }
 
-.detail h2:first-child { margin-top: 0; }
-
-.detail h3 {
-  font-size: 16px;
-  font-weight: 640;
-  color: var(--brand-ink);
-  letter-spacing: -.012em;
-  margin: 32px 0 12px;
-  line-height: 1.5;
-}
-
 /* ---------------------------- 正文 ---------------------------- */
-.detail p {
-  margin-bottom: 13px;
+.doc-body p {
+  margin-bottom: 14px;
   color: var(--ink-2);
-  font-size: 14.5px;
-  line-height: 1.92;
-}
-
-.detail b, .detail strong {
-  color: var(--ink);
-  font-weight: 640;
-}
-
-.detail ul, .detail ol {
-  margin: 12px 0 18px 0;
-  padding-left: 22px;
-  color: var(--ink-2);
-}
-
-.detail li {
-  margin-bottom: 7px;
   font-size: 14px;
-  line-height: 1.85;
-  padding-left: 2px;
+  line-height: 1.95;
 }
 
-.detail li::marker { color: var(--brand); }
-
-.detail a { color: var(--brand); text-decoration: none; }
-.detail a:hover { text-decoration: underline; }
-
-.detail sub, .detail sup { font-size: .74em; }
-
-.detail hr {
-  border: none;
-  border-top: 1px solid var(--line);
-  margin: 32px 0;
+.doc-body b, .doc-body strong {
+  color: var(--ink);
+  font-weight: 620;
 }
+
+.doc-body ul, .doc-body ol {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+
+.doc-body li {
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.doc-body li::marker { color: var(--accent); opacity: .7; }
+
+.doc-body a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+.doc-body a:hover { border-bottom-color: var(--accent); }
+
+.doc-body sub, .doc-body sup { font-size: .72em; line-height: 0; }
+
+.doc-body hr { border: none; border-top: 1px solid var(--line); margin: 36px 0; }
 
 /* ---------------------------- 代码 ---------------------------- */
-.detail code {
+.doc-body code {
   background: var(--surface-2);
-  color: var(--brand-ink);
-  padding: 1.5px 6px;
-  border-radius: 5px;
-  font-family: "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: .875em;
+  color: var(--accent-2);
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  font-family: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: .86em;
   border: 1px solid var(--line);
   white-space: nowrap;
 }
 
-.detail pre {
-  background: #0f1729;
-  border: 1px solid #1e293b;
-  border-radius: var(--r-md);
-  padding: 20px 22px;
+.doc-body pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 18px 20px;
   overflow-x: auto;
   margin: 18px 0;
-  font-size: 13px;
-  line-height: 1.7;
-  box-shadow: var(--sh-2);
+  font-size: 12.5px;
+  line-height: 1.75;
 }
 
-.detail pre code {
+.doc-body pre code {
   background: none;
-  color: #d8e2f5;
+  color: var(--ink-2);
   padding: 0;
   border: none;
   white-space: pre;
-  font-size: 13px;
-  font-family: "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12.5px;
 }
 
 /* ---------------------------- 表格 ---------------------------- */
-.detail table {
+.doc-body table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: 20px 0;
-  font-size: 13.5px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  box-shadow: var(--sh-1);
+  border-collapse: collapse;
+  margin: 22px 0;
+  font-size: 13px;
 }
 
-.detail table th {
+.doc-body table th {
   background: var(--surface-2);
   color: var(--ink);
-  padding: 11px 15px;
+  padding: 10px 14px;
   text-align: left;
-  font-weight: 640;
-  font-size: 12.5px;
-  letter-spacing: .02em;
-  border-bottom: 1px solid var(--line-2);
+  font-weight: 650;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
   white-space: nowrap;
 }
 
-.detail table td {
-  padding: 11px 15px;
+.doc-body table td {
+  padding: 11px 14px;
   color: var(--ink-3);
-  border-bottom: 1px solid var(--surface-3);
+  border: 1px solid var(--line);
   line-height: 1.7;
   vertical-align: top;
 }
 
-.detail table tr:last-child td { border-bottom: none; }
-.detail table tbody tr:hover td, .detail table tr:hover td { background: #fbfcfe; }
+.doc-body table tr:hover td { background: var(--surface-2); color: var(--ink-2); }
 
 /* ---------------------------- 课头 ---------------------------- */
 .course-head {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex-wrap: wrap;
-  padding-bottom: 22px;
-  margin-bottom: 30px;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
   border-bottom: 1px solid var(--line);
 }
 
 .course-head .tag {
   display: inline-block;
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  color: var(--brand-ink);
-  border-radius: 7px;
-  padding: 4px 12px;
-  font-size: 11.5px;
-  font-weight: 660;
-  letter-spacing: .03em;
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+  border-radius: 3px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
 
 .course-head .tag:first-child {
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #fff;
-  border-color: transparent;
+  background: var(--accent);
+  color: #04120e;
+  border-color: var(--accent);
   font-variant-numeric: tabular-nums;
-  box-shadow: var(--sh-brand);
 }
 
 .course-head .depth {
   margin-left: auto;
   color: var(--ink-5);
-  font-size: 11.5px;
-  letter-spacing: .02em;
-  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
 
 /* ---------------------------- 公式块 ---------------------------- */
 .formula {
   position: relative;
-  background: linear-gradient(135deg, var(--brand-soft) 0%, #f7f9ff 100%);
-  border: 1px solid var(--brand-line);
-  border-radius: var(--r-md);
-  padding: 16px 20px 16px 46px;
-  font-family: "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  color: var(--brand-ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 14px 18px;
+  font-family: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  color: var(--ink);
   margin: 14px 0;
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 13px;
+  line-height: 1.8;
   overflow-x: auto;
-  font-weight: 500;
-  letter-spacing: .01em;
-}
-
-.formula::before {
-  content: "ƒ";
-  position: absolute;
-  left: 16px;
-  top: 15px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--brand);
-  opacity: .55;
-  font-family: Georgia, serif;
+  font-weight: 450;
+  letter-spacing: .004em;
 }
 
 /* ---------------------------- 教材依据 ---------------------------- */
@@ -222,95 +212,81 @@
   position: relative;
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--brand);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  padding: 22px 26px;
-  font-size: 13.5px;
-  line-height: 1.85;
-  margin: 4px 0 18px;
-  color: var(--ink-2);
+  border-radius: 5px;
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 4px 0 20px;
+  color: var(--ink-3);
 }
 
-.textbook b {
-  color: var(--ink);
-  font-weight: 640;
-}
-
-.textbook br { line-height: 2.2; }
+.textbook b { color: var(--ink); font-weight: 620; }
 
 /* ---------------------------- 作业 ---------------------------- */
 .hw-box {
-  background: linear-gradient(135deg, var(--gold-soft) 0%, #fffdf8 100%);
+  background: var(--gold-soft);
   border: 1px solid var(--gold-line);
-  border-radius: var(--r-md);
-  padding: 24px 28px;
-  margin: 22px 0 8px;
+  border-radius: 5px;
+  padding: 22px 26px;
+  margin: 24px 0 8px;
 }
 
 .hw-box h3 {
   color: var(--gold);
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
   margin: 0 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
-.hw-box h3::before {
-  content: "✎";
-  font-size: 14px;
-  opacity: .85;
-}
+.hw-box h3::before { display: none; }
 
-.hw-box ol, .hw-box ul { padding-left: 22px; margin: 0 0 6px; }
+.hw-box ol, .hw-box ul { padding-left: 20px; margin: 0; }
 .hw-box li {
-  margin: 8px 0;
-  font-size: 13.5px;
+  margin: 9px 0;
+  font-size: 13px;
   color: var(--ink-2);
-  line-height: 1.8;
+  line-height: 1.85;
 }
 .hw-box li::marker { color: var(--gold); font-weight: 600; }
 
 .hw-box .ans {
   color: var(--ink-3);
   font-size: 12.5px;
-  line-height: 1.85;
-  border-top: 1px dashed var(--gold-line);
+  line-height: 1.9;
+  border-top: 1px solid var(--gold-line);
   padding-top: 14px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .hw-box .ans b { color: var(--gold); }
 
 /* ---------------------------- 视频资源 ---------------------------- */
 .video-box {
-  background: linear-gradient(135deg, var(--green-soft) 0%, #fbfefd 100%);
+  background: var(--green-soft);
   border: 1px solid var(--green-line);
-  border-radius: var(--r-md);
-  padding: 24px 28px;
-  margin: 22px 0 8px;
+  border-radius: 5px;
+  padding: 22px 26px;
+  margin: 24px 0 8px;
 }
 
 .video-box h3 {
   color: var(--green);
-  font-size: 15px;
-  font-weight: 650;
-  margin: 0 0 15px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.video-box h3::before {
-  content: "▶";
   font-size: 12px;
-  opacity: .85;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
+.video-box h3::before { display: none; }
 
 .video-box .v {
   display: flex;
   gap: 12px;
   align-items: baseline;
   margin: 9px 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-2);
   line-height: 1.75;
 }
@@ -318,123 +294,90 @@
 .video-box .v i {
   font-style: normal;
   color: var(--green);
-  font-weight: 700;
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
   flex: none;
+  min-width: 18px;
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
-  min-width: 16px;
+  opacity: .9;
 }
 
-.video-box .kw {
-  color: var(--ink-5);
-  font-size: 12px;
-  letter-spacing: .01em;
-}
+.video-box .kw { color: var(--ink-5); font-size: 11.5px; }
 
 .video-box p {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px dashed var(--green-line);
-  font-size: 13px;
+  border-top: 1px solid var(--green-line);
+  font-size: 12.5px;
   color: var(--ink-3);
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
 /* ---------------------------- 易错警示 ---------------------------- */
 .warn {
   position: relative;
-  background: linear-gradient(135deg, var(--red-soft) 0%, #fffafa 100%);
+  background: var(--red-soft);
   border: 1px solid var(--red-line);
-  border-left: 3px solid var(--red);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  padding: 15px 20px;
-  margin: 10px 0;
-  font-size: 13.5px;
+  border-radius: 5px;
+  padding: 13px 18px;
+  margin: 9px 0;
+  font-size: 13px;
   line-height: 1.85;
   color: var(--ink-2);
 }
 
-.warn b {
-  color: var(--red);
-  font-weight: 650;
-  display: inline;
-}
+.warn b { color: var(--red); font-weight: 620; }
 
 /* ---------------------------- 项目结合 ---------------------------- */
 .project-box {
-  background: linear-gradient(135deg, var(--green-soft) 0%, #fbfefd 100%);
+  background: var(--green-soft);
   border: 1px solid var(--green-line);
-  border-radius: var(--r-md);
-  padding: 26px 30px;
-  margin: 24px 0 8px;
+  border-radius: 5px;
+  padding: 24px 28px;
+  margin: 26px 0 8px;
 }
 
 .project-box h3 {
   color: var(--green);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   margin: 0 0 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
-.project-box h3::before {
-  content: "⚙";
-  font-size: 15px;
-  opacity: .9;
-}
+.project-box h3::before { display: none; }
 
-.project-box p {
-  font-size: 13.8px;
-  line-height: 1.9;
-  color: var(--ink-2);
-  margin-bottom: 14px;
-}
-
+.project-box p { font-size: 13.5px; line-height: 1.95; color: var(--ink-2); margin-bottom: 14px; }
 .project-box p:last-child { margin-bottom: 0; }
-
-.project-box b {
-  color: var(--ink);
-  font-weight: 640;
-}
+.project-box b { color: var(--ink); font-weight: 620; }
 
 .pill {
   display: inline-block;
-  background: var(--surface);
+  background: transparent;
   border: 1px solid var(--green-line);
   color: var(--green);
-  border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 11.5px;
+  border-radius: 3px;
+  padding: 2px 9px;
+  font-size: 10.5px;
   margin: 3px 6px 3px 0;
-  font-weight: 560;
-  letter-spacing: .015em;
-  box-shadow: var(--sh-1);
+  font-weight: 550;
+  letter-spacing: .03em;
+  font-family: "SF Mono", ui-monospace, monospace;
 }
 
-/* ---------------------------- 正文内小标签 ---------------------------- */
-.detail .badge {
-  display: inline-block;
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  color: var(--brand-ink);
-  border-radius: 6px;
-  padding: 1px 8px;
-  font-size: 11px;
-  font-weight: 600;
-  margin: 0 3px;
-}
-
-/* ---------------------------- 响应式 ---------------------------- */
-@media (max-width: 760px) {
-  .detail h2 { font-size: 18px; margin-top: 40px; }
-  .detail h3 { font-size: 15px; margin-top: 26px; }
-  .detail p, .detail li { font-size: 14px; line-height: 1.85; }
-  .formula { padding: 13px 16px 13px 40px; font-size: 13px; }
-  .formula::before { left: 13px; top: 12px; }
+/* ---------------------------- 移动端 ---------------------------- */
+@media (max-width: 640px) {
+  .doc-body h2 { font-size: 17px; margin-top: 42px; }
+  .doc-body h3 { font-size: 14px; margin-top: 28px; }
+  .doc-body p { font-size: 13.5px; line-height: 1.9; }
+  .doc-body li { font-size: 13px; }
+  .formula { padding: 12px 14px; font-size: 12px; }
   .textbook, .hw-box, .video-box, .project-box { padding: 18px 20px; }
-  .warn { padding: 13px 16px; font-size: 13px; }
-  .course-head .depth { margin-left: 0; width: 100%; margin-top: 4px; }
-  .detail table { font-size: 12.5px; }
-  .detail table th, .detail table td { padding: 9px 11px; }
+  .warn { padding: 12px 15px; font-size: 12.5px; }
+  .course-head .depth { margin-left: 0; width: 100%; margin-top: 6px; }
+  .doc-body table { font-size: 12px; }
+  .doc-body table th, .doc-body table td { padding: 8px 10px; }
+  .doc-body table th { font-size: 9.5px; letter-spacing: .06em; }
 }
