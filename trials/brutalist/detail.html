@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 课程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="index.html">机电知识库<span>19</span></a>
+    <nav class="bar-nav"><a href="index.html">目录</a></nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <a class="back" href="index.html">← 返回目录</a>
+
+  <header class="doc-head">
+    <div class="doc-crumb" id="crumb"></div>
+    <h1 id="title"></h1>
+    <div class="doc-meta" id="meta"></div>
+  </header>
+
+  <div class="doc-body" id="body"></div>
+
+  <footer class="foot">
+    <span>机电知识库 / MECHATRONICS ATLAS</span>
+    <span>19 COURSES / FULL SYLLABUS</span>
+  </footer>
+
+</div>
+
+<script src="../../data.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || 'd1';
+const doc = DOCS[id];
+
+if (!doc) {
+  document.getElementById('body').innerHTML = '<p>篇目不存在。</p>';
+} else {
+  const cat = CATEGORIES.find(c => c.id === doc.cat);
+  document.title = doc.title + ' · 机电知识库';
+
+  document.getElementById('crumb').innerHTML =
+    `<a href="index.html">INDEX</a> / ${cat ? cat.name : ''} / ${doc.num}`;
+
+  document.getElementById('title').textContent = doc.title;
+
+  document.getElementById('meta').innerHTML =
+    `<span>${doc.num}</span><span class="dot">/</span>
+     <span>${cat ? cat.name : ''}</span><span class="dot">/</span>
+     <span>${doc.sub}</span>`;
+
+  document.getElementById('body').innerHTML = doc.html;
+}
+</script>
+</body>
+</html>
