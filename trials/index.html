@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 三套风格对照</title>
+<style>
+  :root{
+    --bg:#0b0c0f; --surface:#14161b; --line:#242830; --ink:#f2f4f8; --ink2:#a9b1c0; --ink3:#6d7686;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink2);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;line-height:1.7;padding:56px 32px 80px}
+  .wrap{max-width:1200px;margin:0 auto}
+  h1{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin-bottom:10px}
+  .sub{color:var(--ink3);font-size:14px;margin-bottom:44px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:#3d4552;transform:translateY(-3px)}
+  .thumb{height:200px;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+  .thumb iframe{width:1440px;height:1000px;transform:scale(.24);transform-origin:0 0;border:0;pointer-events:none}
+  .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+  .name{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+  .tagline{font-size:12.5px;color:var(--ink3);margin-bottom:14px;line-height:1.6}
+  .traits{list-style:none;font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:5px;margin-bottom:18px;flex:1}
+  .traits li{padding-left:13px;position:relative}
+  .traits li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:#4a5462}
+  .go{display:flex;gap:10px;align-items:center;font-size:12px;color:#8ea0bd;font-weight:600;letter-spacing:.04em}
+  .go a{border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-decoration:none;color:var(--ink2);transition:.15s}
+  .go a:hover{border-color:#4a5462;color:var(--ink)}
+  .go a.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+  .go a.primary:hover{background:#2d7df0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>机电知识库 · 三套风格</h1>
+  <p class="sub">同一份真实数据（19 门课正文），三种完全不同的设计语言。点进去看完整效果，选中哪套我就把它落到正式站点。</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="thumb"><iframe src="paper/index.html" scrolling="no" loading="lazy"></iframe></div>
+      <div class="body">
+        <div class="name">A · 纸感极简</div>
+        <div class="tagline">米白纸底 + 衬线标题，一栏到底，像一本印出来的讲义。</div>
+        <ul class="traits">
+          <li>单栏 720px，留白最大，眼睛最放松</li>
+          <li>衬线字体，久读不刺眼</li>
+          <li>全程无色，只用一点点赭红点缀</li>
+          <li>适合：长时间专注阅读、打印</li>
+        </ul>
+        <div class="go">
+          <a href="paper/index.html" class="primary" target="_blank">首页</a>
+          <a href="paper/detail.html?id=d1" target="_blank">课程页</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><iframe src="brutalist/index.html" scrolling="no" loading="lazy"></iframe></div>
+      <div class="body">
+        <div class="name">B · 粗野海报</div>
+        <div class="tagline">纯黑纯白 + 大黄块，粗黑边框，字大到隔壁桌都看得见。</div>
+        <ul class="traits">
+          <li>零圆角、4px 黑框，强对比</li>
+          <li>首屏巨大的描边英文标题</li>
+          <li>公式和表格用黑底黄字，冲击力强</li>
+          <li>适合：想让人一眼记住、有态度</li>
+        </ul>
+        <div class="go">
+          <a href="brutalist/index.html" class="primary" target="_blank">首页</a>
+          <a href="brutalist/detail.html?id=d1" target="_blank">课程页</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><iframe src="editorial/index.html" scrolling="no" loading="lazy"></iframe></div>
+      <div class="body">
+        <div class="name">C · 杂志分栏</div>
+        <div class="tagline">象牙纸 + 非对称双栏，超大衬线标题配朱红，像翻开一本周刊。</div>
+        <ul class="traits">
+          <li>左栏常驻：课程数、卷量、五层清单</li>
+          <li>正文页左栏固定显示本章目录</li>
+          <li>双线分隔、首字下沉式的公式块</li>
+          <li>适合：想要出版物的高级感</li>
+        </ul>
+        <div class="go">
+          <a href="editorial/index.html" class="primary" target="_blank">首页</a>
+          <a href="editorial/detail.html?id=d1" target="_blank">课程页</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
