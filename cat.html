@@ -15,7 +15,7 @@
         return;
       }
       var t = localStorage.getItem('atlas-theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (['dark', 'light', 'green', 'paper', 'dusk', 'ink'].includes(t)) document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
   })();
 </script>
