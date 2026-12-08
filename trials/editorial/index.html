@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 十九门课</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-in">
+    <a class="mh-title" href="index.html">机电知识库<i>Atlas</i></a>
+    <nav class="mh-nav">
+      <a href="#s0">基础</a>
+      <a href="#s1">机械</a>
+      <a href="#s2">驱动</a>
+      <a href="#s3">控制</a>
+      <a href="#s4">综合</a>
+    </nav>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="spread">
+
+    <aside class="rail">
+      <div class="rail-block">
+        <span class="rk">Courses</span>
+        <span class="rv">19<small>门核心课程</small></span>
+      </div>
+      <div class="rail-block">
+        <span class="rk">Volume</span>
+        <span class="rv">70<small>万字解析</small></span>
+      </div>
+      <ul class="rail-tracks" id="railTracks"></ul>
+    </aside>
+
+    <main class="lead">
+      <div class="over">Mechatronics · Full Syllabus</div>
+      <h1>把十九门课<br><em>从头到尾</em><br>读一遍</h1>
+      <p class="standfirst">
+        按主教材逐章整理。公式有推导，例题有步骤，作业有答案，易错有原因。不是摘要，是可以坐下来读两小时的完整解析。
+      </p>
+
+      <div id="sections"></div>
+
+      <footer class="foot">
+        <span>机电知识库 · Mechatronics Atlas</span>
+        <span>19 Courses / 5 Tracks</span>
+      </footer>
+    </main>
+
+  </div>
+</div>
+
+<script src="../../data.js"></script>
+<script>
+/* 左栏轨道清单 */
+const railTracks = document.getElementById('railTracks');
+CATEGORIES.forEach(c => {
+  const n = Object.values(DOCS).filter(d => d.cat === c.id).length;
+  const li = document.createElement('li');
+  li.innerHTML = `<b>${c.name}</b><span>${n}</span>`;
+  railTracks.appendChild(li);
+});
+
+/* 分组 */
+const sections = document.getElementById('sections');
+
+CATEGORIES.forEach((c, si) => {
+  const docs = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
+
+  const sec = document.createElement('section');
+  sec.className = 'sec';
+  sec.id = 's' + si;
+
+  let html = `
+    <div class="sec-head">
+      <span class="sh-no">${String(si + 1).padStart(2, '0')}</span>
+      <h2>${c.name}</h2>
+      <span class="sh-cnt">${docs.length} Courses</span>
+    </div>
+  `;
+
+  docs.forEach(([id, d]) => {
+    html += `
+      <a class="toc-item" href="detail.html?id=${id}">
+        <span class="ti-no">${d.num}</span>
+        <span class="ti-title">${d.title}</span>
+        <span class="ti-sub">${d.sub}</span>
+      </a>
+    `;
+  });
+
+  sec.innerHTML = html;
+  sections.appendChild(sec);
+});
+</script>
+</body>
+</html>
