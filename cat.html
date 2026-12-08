@@ -9,7 +9,7 @@
   (function(){
     try {
       var p = new URLSearchParams(location.search).get('theme');
-      if (p === 'light' || p === 'dark') {
+      if (['dark', 'light', 'green', 'paper', 'dusk', 'ink'].includes(p)) {
         document.documentElement.setAttribute('data-theme', p);
         localStorage.setItem('atlas-theme', p);
         return;
@@ -42,7 +42,7 @@
     </div>
     <nav class="sb-nav" id="sbNav"></nav>
     <div class="sb-foot">
-      <button class="theme-btn" id="themeBtn">◐ 主题</button>
+      <div class="sb-themes" id="sbThemes"></div>
       <span class="sb-meta">v2.0</span>
     </div>
   </aside>
@@ -130,6 +130,7 @@ if (entries.length === 0) {
       <span class="row-num">${d.num}</span>
       <span class="row-title">${d.title}<span class="chip cat-${d.cat}">${d.tag}</span></span>
       <span class="row-sub">${d.sub}</span>
+      <span class="row-size">${(d.html.length / 10000).toFixed(1)}万</span>
       <span class="row-go">→</span>
     `;
     rows.appendChild(a);
@@ -137,14 +138,41 @@ if (entries.length === 0) {
 }
 
 /* 主题 */
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('atlas-theme', next); } catch (e) {}
+const THEMES = [
+  { id: 'dark',  name: '深夜',   c: '#0d0f15' },
+  { id: 'light', name: '浅白',   c: '#ffffff' },
+  { id: 'green', name: '护眼绿', c: '#e9f0e5' },
+  { id: 'paper', name: '羊皮纸', c: '#f5edde' },
+  { id: 'dusk',  name: '暮色',   c: '#211a3a' },
+  { id: 'ink',   name: '墨蓝',   c: '#11182e' }
+];
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('atlas-theme', t); } catch (e) {}
+  document.querySelectorAll('.theme-opt').forEach(o => o.classList.toggle('active', o.dataset.t === t));
 }
-document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-document.getElementById('themeBtnM').addEventListener('click', toggleTheme);
+
+function buildThemes() {
+  const box = document.getElementById('sbThemes');
+  if (!box) return;
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  THEMES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'theme-opt' + (t.id === cur ? ' active' : '');
+    b.dataset.t = t.id;
+    b.innerHTML = '<span class="swatch" style="background:' + t.c + '"></span>' + t.name;
+    b.addEventListener('click', () => applyTheme(t.id));
+    box.appendChild(b);
+  });
+}
+buildThemes();
+
+document.getElementById('themeBtnM').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const i = THEMES.findIndex(t => t.id === cur);
+  applyTheme(THEMES[(i + 1) % THEMES.length].id);
+});
 
 /* 移动端菜单 */
 const sidebar = document.getElementById('sidebar');
