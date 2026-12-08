@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 课程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-in">
+    <a class="mh-title" href="index.html">机电知识库<i>Atlas</i></a>
+    <nav class="mh-nav"><a href="index.html">目录</a></nav>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="doc-spread">
+
+    <aside class="doc-rail">
+      <div class="kicker" id="railKicker"></div>
+      <div class="r-title" id="railTitle"></div>
+      <div class="r-meta" id="railMeta"></div>
+      <a class="r-back" href="index.html">← 返回目录</a>
+      <nav class="rail-toc" id="railToc"></nav>
+    </aside>
+
+    <main class="doc-main">
+      <header class="doc-head">
+        <div class="over" id="over"></div>
+        <h1 id="title"></h1>
+        <p class="dek" id="dek"></p>
+      </header>
+
+      <div class="doc-body" id="body"></div>
+
+      <footer class="foot">
+        <span>机电知识库 · Mechatronics Atlas</span>
+        <span>19 Courses / 5 Tracks</span>
+      </footer>
+    </main>
+
+  </div>
+</div>
+
+<script src="../../data.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || 'd1';
+const doc = DOCS[id];
+
+if (!doc) {
+  document.getElementById('body').innerHTML = '<p>篇目不存在。</p>';
+} else {
+  const cat = CATEGORIES.find(c => c.id === doc.cat);
+  document.title = doc.title + ' · 机电知识库';
+
+  document.getElementById('railKicker').textContent = 'Course ' + doc.num;
+  document.getElementById('railTitle').textContent = doc.title;
+  document.getElementById('railMeta').innerHTML =
+    `<b>${cat ? cat.name : ''}</b><br>${doc.sub}`;
+
+  document.getElementById('over').textContent = (cat ? cat.name : '') + ' · Course ' + doc.num;
+  document.getElementById('title').textContent = doc.title;
+  document.getElementById('dek').textContent = doc.sub;
+
+  const bodyEl = document.getElementById('body');
+  bodyEl.innerHTML = doc.html;
+
+  /* 侧栏目录 */
+  const toc = document.getElementById('railToc');
+  const h2s = [...bodyEl.querySelectorAll('h2')];
+  h2s.forEach((h, i) => {
+    const sid = 'sec-' + (i + 1);
+    h.id = sid;
+    const a = document.createElement('a');
+    a.href = '#' + sid;
+    a.textContent = h.textContent.trim();
+    a.dataset.target = sid;
+    toc.appendChild(a);
+  });
+
+  const links = [...toc.querySelectorAll('a')];
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.getElementById(a.dataset.target);
+    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 30, behavior: 'smooth' });
+  }));
+
+  function onScroll() {
+    let active = null;
+    for (const h of h2s) if (h.getBoundingClientRect().top < 120) active = h.id;
+    links.forEach(a => a.classList.toggle('active', a.dataset.target === active));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+</script>
+</body>
+</html>
