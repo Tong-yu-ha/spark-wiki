@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机电知识库 · 十九门课</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <a class="top-brand" href="index.html">机电知识库<small>19 Courses</small></a>
+    <nav class="top-nav">
+      <a href="#g0">基础</a>
+      <a href="#g1">机械</a>
+      <a href="#g2">驱动</a>
+      <a href="#g3">控制</a>
+      <a href="#g4">综合</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">Mechatronics · Full Syllabus</div>
+    <h1>机械电子工程的<br><em>十九门课</em>，一门一门读完</h1>
+    <p class="intro">
+      按主教材逐章整理。每门课从教材依据讲到项目落点：公式有推导，例题有步骤，作业有答案，易错有原因。
+      不是摘要，是可以坐下来读两小时的那种完整解析。
+    </p>
+    <div class="figures">
+      <div class="f"><b>19</b><span>门课程</span></div>
+      <div class="f"><b>70</b><span>万字解析</span></div>
+      <div class="f"><b>10</b><span>模块 / 课</span></div>
+      <div class="f"><b>5</b><span>层结构</span></div>
+    </div>
+  </header>
+
+  <div id="groups"></div>
+
+  <footer class="foot">
+    <span>机电知识库 · Mechatronics Atlas</span>
+    <span>十九门课 · 完整解析</span>
+  </footer>
+
+</div>
+
+<script src="../../data.js"></script>
+<script>
+const box = document.getElementById('groups');
+
+CATEGORIES.forEach((c, gi) => {
+  const docs = Object.entries(DOCS).filter(([, d]) => d.cat === c.id);
+
+  const g = document.createElement('section');
+  g.className = 'group';
+  g.id = 'g' + gi;
+
+  let html = `
+    <div class="group-head">
+      <span class="gk">${String(gi + 1).padStart(2, '0')}</span>
+      <h2>${c.name}</h2>
+      <span class="gn">${docs.length} 门</span>
+    </div>
+    <div class="list">
+  `;
+
+  docs.forEach(([id, d]) => {
+    html += `
+      <a class="item" href="detail.html?id=${id}">
+        <span class="it-num">${d.num}</span>
+        <span class="it-title">${d.title}</span>
+        <span class="it-sub">${d.sub}</span>
+      </a>
+    `;
+  });
+
+  html += '</div>';
+  g.innerHTML = html;
+  box.appendChild(g);
+});
+</script>
+</body>
+</html>
